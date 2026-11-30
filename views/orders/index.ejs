@@ -11,11 +11,14 @@
     </div>
 
     <div class="tabs">
-        <button class="tab active">All</button>
-        <button class="tab">Pending</button>
-        <button class="tab">Approved</button>
-        <button class="tab">Received</button>
-        <button class="tab">Cancelled</button>
+        <% statusTabs.forEach((tab) => { %>
+            <a
+                href="<%= tab.key === 'all' ? '/orders' : '/orders?status=' + tab.key %>"
+                class="tab <%= activeStatus === tab.key ? 'active' : '' %>"
+            >
+                <%= tab.label %>
+            </a>
+        <% }) %>
     </div>
 
     <div class="card">
@@ -32,42 +35,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="fw-medium">#PO-0001</td>
-                    <td>TechSupply Co.</td>
-                    <td>2025-07-01</td>
-                    <td>2025-07-10</td>
-                    <td>4 items</td>
-                    <td><span class="badge badge-warning">Pending</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="View">👁️</button>
-                        <button class="icon-btn" title="Edit">✏️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-medium">#PO-0002</td>
-                    <td>FurnishPro</td>
-                    <td>2025-06-28</td>
-                    <td>2025-07-08</td>
-                    <td>2 items</td>
-                    <td><span class="badge badge-primary">Approved</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="View">👁️</button>
-                        <button class="icon-btn" title="Edit">✏️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="fw-medium">#PO-0003</td>
-                    <td>GlobalGoods Ltd.</td>
-                    <td>2025-06-20</td>
-                    <td>2025-06-30</td>
-                    <td>7 items</td>
-                    <td><span class="badge badge-success">Received</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="View">👁️</button>
-                        <button class="icon-btn" title="Edit">✏️</button>
-                    </td>
-                </tr>
+                <% if (orders.length === 0) { %>
+                    <tr>
+                        <td colspan="7" class="empty-state">No purchase orders found.</td>
+                    </tr>
+                <% } else { %>
+                    <% orders.forEach((order) => { %>
+                        <tr>
+                            <td class="fw-medium"><%= order.orderNumber %></td>
+                            <td><%= order.supplierName %></td>
+                            <td><%= order.orderDate %></td>
+                            <td><%= order.expectedDeliveryDate %></td>
+                            <td><%= order.itemLabel %></td>
+                            <td><span class="badge <%= order.statusBadge %>"><%= order.statusLabel %></span></td>
+                            <td class="actions">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
             </tbody>
         </table>
     </div>
