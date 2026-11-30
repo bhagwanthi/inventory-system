@@ -10,18 +10,26 @@
         <button class="btn btn-primary">+ Add Product</button>
     </div>
 
-    <div class="toolbar">
+    <form class="toolbar" method="GET" action="/products">
         <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Search products..." class="search-input" />
+            <input
+                type="text"
+                name="search"
+                value="<%= filters.search %>"
+                placeholder="Search products..."
+                class="search-input"
+            />
         </div>
-        <select class="filter-select">
+        <select name="category" class="filter-select" onchange="this.form.submit()">
             <option value="">All Categories</option>
-            <option>Electronics</option>
-            <option>Clothing</option>
-            <option>Food & Beverage</option>
+            <% categories.forEach((cat) => { %>
+                <option value="<%= cat.id %>" <%= String(filters.category) === String(cat.id) ? 'selected' : '' %>>
+                    <%= cat.name %>
+                </option>
+            <% }) %>
         </select>
-    </div>
+    </form>
 
     <div class="card">
         <table class="data-table">
@@ -37,42 +45,26 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td><span class="badge badge-gray">SKU-001</span></td>
-                    <td class="fw-medium">Wireless Keyboard</td>
-                    <td>Electronics</td>
-                    <td>TechSupply Co.</td>
-                    <td>$49.99</td>
-                    <td><span class="badge badge-success">In Stock</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td><span class="badge badge-gray">SKU-002</span></td>
-                    <td class="fw-medium">USB-C Hub</td>
-                    <td>Electronics</td>
-                    <td>TechSupply Co.</td>
-                    <td>$34.99</td>
-                    <td><span class="badge badge-warning">Low Stock</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td><span class="badge badge-gray">SKU-003</span></td>
-                    <td class="fw-medium">Office Chair</td>
-                    <td>Furniture</td>
-                    <td>FurnishPro</td>
-                    <td>$199.00</td>
-                    <td><span class="badge badge-danger">Out of Stock</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
+                <% if (products.length === 0) { %>
+                    <tr>
+                        <td colspan="7" class="empty-state">No products found.</td>
+                    </tr>
+                <% } else { %>
+                    <% products.forEach((product) => { %>
+                        <tr>
+                            <td><span class="badge badge-gray"><%= product.sku %></span></td>
+                            <td class="fw-medium"><%= product.name %></td>
+                            <td><%= product.categoryName %></td>
+                            <td><%= product.supplierName %></td>
+                            <td>$<%= product.unitPrice %></td>
+                            <td><span class="badge <%= product.statusBadge %>"><%= product.stockStatus %></span></td>
+                            <td class="actions">
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
             </tbody>
         </table>
     </div>

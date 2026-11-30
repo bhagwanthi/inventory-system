@@ -216,6 +216,8 @@ body {
     padding-bottom: 0;
 }
 .tab {
+    display: inline-block;
+    text-decoration: none;
     padding: 8px 18px;
     border: none;
     background: none;
@@ -269,6 +271,11 @@ body {
 
 .fw-medium { font-weight: 500; }
 .actions { display: flex; gap: 4px; }
+.empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 32px 16px !important;
+}
 
 /* ── Badges ── */
 .badge {

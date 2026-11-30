@@ -10,12 +10,18 @@
         <button class="btn btn-primary">+ Add Supplier</button>
     </div>
 
-    <div class="toolbar">
+    <form class="toolbar" method="GET" action="/suppliers">
         <div class="search-box">
             <span class="search-icon">🔍</span>
-            <input type="text" placeholder="Search suppliers..." class="search-input" />
+            <input
+                type="text"
+                name="search"
+                value="<%= filters.search %>"
+                placeholder="Search suppliers..."
+                class="search-input"
+            />
         </div>
-    </div>
+    </form>
 
     <div class="card">
         <table class="data-table">
@@ -30,54 +36,30 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>
-                        <div class="supplier-cell">
-                            <div class="avatar">TS</div>
-                            <span class="fw-medium">TechSupply Co.</span>
-                        </div>
-                    </td>
-                    <td>contact@techsupply.com</td>
-                    <td>+1 555-0101</td>
-                    <td>123 Tech Ave, San Jose</td>
-                    <td><span class="badge badge-primary">2 orders</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="supplier-cell">
-                            <div class="avatar">FP</div>
-                            <span class="fw-medium">FurnishPro</span>
-                        </div>
-                    </td>
-                    <td>orders@furnishpro.com</td>
-                    <td>+1 555-0188</td>
-                    <td>88 Maple St, Chicago</td>
-                    <td><span class="badge badge-warning">1 order</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
-                <tr>
-                    <td>
-                        <div class="supplier-cell">
-                            <div class="avatar">GG</div>
-                            <span class="fw-medium">GlobalGoods Ltd.</span>
-                        </div>
-                    </td>
-                    <td>hello@globalgoods.com</td>
-                    <td>+1 555-0222</td>
-                    <td>9 Harbor Blvd, Miami</td>
-                    <td><span class="badge badge-gray">0 orders</span></td>
-                    <td class="actions">
-                        <button class="icon-btn" title="Edit">✏️</button>
-                        <button class="icon-btn" title="Delete">🗑️</button>
-                    </td>
-                </tr>
+                <% if (suppliers.length === 0) { %>
+                    <tr>
+                        <td colspan="6" class="empty-state">No suppliers found.</td>
+                    </tr>
+                <% } else { %>
+                    <% suppliers.forEach((supplier) => { %>
+                        <tr>
+                            <td>
+                                <div class="supplier-cell">
+                                    <div class="avatar"><%= supplier.initials %></div>
+                                    <span class="fw-medium"><%= supplier.name %></span>
+                                </div>
+                            </td>
+                            <td><%= supplier.email %></td>
+                            <td><%= supplier.phone %></td>
+                            <td><%= supplier.address %></td>
+                            <td><span class="badge <%= supplier.orderBadge %>"><%= supplier.ordersLabel %></span></td>
+                            <td class="actions">
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </td>
+                        </tr>
+                    <% }) %>
+                <% } %>
             </tbody>
         </table>
     </div>
