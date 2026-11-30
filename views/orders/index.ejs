@@ -1,0 +1,76 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Purchase Orders</h1>
+            <span class="page-subtitle">Track and manage procurement orders</span>
+        </div>
+        <button class="btn btn-primary">+ New Order</button>
+    </div>
+
+    <div class="tabs">
+        <button class="tab active">All</button>
+        <button class="tab">Pending</button>
+        <button class="tab">Approved</button>
+        <button class="tab">Received</button>
+        <button class="tab">Cancelled</button>
+    </div>
+
+    <div class="card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Order #</th>
+                    <th>Supplier</th>
+                    <th>Order Date</th>
+                    <th>Expected Delivery</th>
+                    <th>Items</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="fw-medium">#PO-0001</td>
+                    <td>TechSupply Co.</td>
+                    <td>2025-07-01</td>
+                    <td>2025-07-10</td>
+                    <td>4 items</td>
+                    <td><span class="badge badge-warning">Pending</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="View">👁️</button>
+                        <button class="icon-btn" title="Edit">✏️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-medium">#PO-0002</td>
+                    <td>FurnishPro</td>
+                    <td>2025-06-28</td>
+                    <td>2025-07-08</td>
+                    <td>2 items</td>
+                    <td><span class="badge badge-primary">Approved</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="View">👁️</button>
+                        <button class="icon-btn" title="Edit">✏️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="fw-medium">#PO-0003</td>
+                    <td>GlobalGoods Ltd.</td>
+                    <td>2025-06-20</td>
+                    <td>2025-06-30</td>
+                    <td>7 items</td>
+                    <td><span class="badge badge-success">Received</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="View">👁️</button>
+                        <button class="icon-btn" title="Edit">✏️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
