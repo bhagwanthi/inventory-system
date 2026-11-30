@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Products</h1>
+            <span class="page-subtitle">Manage your product catalogue</span>
+        </div>
+        <button class="btn btn-primary">+ Add Product</button>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search products..." class="search-input" />
+        </div>
+        <select class="filter-select">
+            <option value="">All Categories</option>
+            <option>Electronics</option>
+            <option>Clothing</option>
+            <option>Food & Beverage</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>SKU</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Supplier</th>
+                    <th>Unit Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><span class="badge badge-gray">SKU-001</span></td>
+                    <td class="fw-medium">Wireless Keyboard</td>
+                    <td>Electronics</td>
+                    <td>TechSupply Co.</td>
+                    <td>$49.99</td>
+                    <td><span class="badge badge-success">In Stock</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-gray">SKU-002</span></td>
+                    <td class="fw-medium">USB-C Hub</td>
+                    <td>Electronics</td>
+                    <td>TechSupply Co.</td>
+                    <td>$34.99</td>
+                    <td><span class="badge badge-warning">Low Stock</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td><span class="badge badge-gray">SKU-003</span></td>
+                    <td class="fw-medium">Office Chair</td>
+                    <td>Furniture</td>
+                    <td>FurnishPro</td>
+                    <td>$199.00</td>
+                    <td><span class="badge badge-danger">Out of Stock</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

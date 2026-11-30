@@ -1,0 +1,86 @@
+<%- include('../partials/header') %>
+<%- include('../partials/sidebar') %>
+
+<main class="main-content">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Suppliers</h1>
+            <span class="page-subtitle">Manage your supplier network</span>
+        </div>
+        <button class="btn btn-primary">+ Add Supplier</button>
+    </div>
+
+    <div class="toolbar">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Search suppliers..." class="search-input" />
+        </div>
+    </div>
+
+    <div class="card">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Supplier</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Active Orders</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="supplier-cell">
+                            <div class="avatar">TS</div>
+                            <span class="fw-medium">TechSupply Co.</span>
+                        </div>
+                    </td>
+                    <td>contact@techsupply.com</td>
+                    <td>+1 555-0101</td>
+                    <td>123 Tech Ave, San Jose</td>
+                    <td><span class="badge badge-primary">2 orders</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="supplier-cell">
+                            <div class="avatar">FP</div>
+                            <span class="fw-medium">FurnishPro</span>
+                        </div>
+                    </td>
+                    <td>orders@furnishpro.com</td>
+                    <td>+1 555-0188</td>
+                    <td>88 Maple St, Chicago</td>
+                    <td><span class="badge badge-warning">1 order</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="supplier-cell">
+                            <div class="avatar">GG</div>
+                            <span class="fw-medium">GlobalGoods Ltd.</span>
+                        </div>
+                    </td>
+                    <td>hello@globalgoods.com</td>
+                    <td>+1 555-0222</td>
+                    <td>9 Harbor Blvd, Miami</td>
+                    <td><span class="badge badge-gray">0 orders</span></td>
+                    <td class="actions">
+                        <button class="icon-btn" title="Edit">✏️</button>
+                        <button class="icon-btn" title="Delete">🗑️</button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+<%- include('partials/sidebar') %>
+
+<main class="main-content">
+    <div class="page-header">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="page-subtitle">Welcome back to StockPilot</span>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon">🛒</div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.totalProducts %></span>
+                <span class="stat-label">Total Products</span>
+            </div>
+        </div>
+        <div class="stat-card warning">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.lowStock %></span>
+                <span class="stat-label">Low Stock Items</span>
+            </div>
+        </div>
+        <div class="stat-card success">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.pendingOrders %></span>
+                <span class="stat-label">Pending Orders</span>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon">🚚</div>
+            <div class="stat-info">
+                <span class="stat-value"><%= stats.totalSuppliers %></span>
+                <span class="stat-label">Suppliers</span>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('partials/footer') %>
